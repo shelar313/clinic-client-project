@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Camera, MoveHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, MoveHorizontal } from "lucide-react";
 import {
   resultCases,
   resultFilterCategories,
@@ -11,11 +11,39 @@ import {
   type ResultFilterCategory,
 } from "@/content/results";
 import { Reveal, SectionEyebrow } from "../EditorialPrimitives";
+import { useSmoothScroll } from "../Providers";
 
-function BeforeAfterCard({ item }: { item: ResultCase }) {
+function BeforeAfterCard({
+  item,
+  index,
+}: {
+  item: ResultCase;
+  index: number;
+}) {
+  const { reducedMotion } = useSmoothScroll();
   const [position, setPosition] = useState(50);
+  const [manualOverride, setManualOverride] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
+
+  // Gentle automated Before <-> After sweep until user hovers or drags
+  useEffect(() => {
+    if (reducedMotion || manualOverride || hovered) return;
+    let rafId = 0;
+    const start = performance.now();
+    const phaseOffset = index * 0.9;
+
+    const tick = (now: number) => {
+      const t = (now - start) / 1000 + phaseOffset;
+      const pct = 50 + Math.sin(t * 1.15) * 24;
+      setPosition(Math.round(pct));
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [hovered, index, manualOverride, reducedMotion]);
 
   const updateFromClientX = (clientX: number) => {
     if (!frameRef.current) return;
@@ -26,11 +54,16 @@ function BeforeAfterCard({ item }: { item: ResultCase }) {
   };
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[24px] border border-[#D59F9D]/45 bg-white shadow-[0_12px_34px_rgba(43,42,40,0.05)]">
-      {/* 1:1 interactive comparison frame — matches both 4:3 and 3:4 clinical photos cleanly */}
+    <article
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="flex h-full flex-col overflow-hidden rounded-[24px] border border-[#D59F9D]/45 bg-white shadow-[0_12px_34px_rgba(43,42,40,0.05)]"
+    >
+      {/* 1:1 interactive comparison frame */}
       <div
         ref={frameRef}
         onPointerDown={(e) => {
+          setManualOverride(true);
           draggingRef.current = true;
           e.currentTarget.setPointerCapture(e.pointerId);
           updateFromClientX(e.clientX);
@@ -49,28 +82,14 @@ function BeforeAfterCard({ item }: { item: ResultCase }) {
       >
         {/* AFTER layer (full) */}
         <div className="absolute inset-0">
-          {item.afterImage ? (
-            <Image
-              src={item.afterImage}
-              alt={item.afterAlt}
-              fill
-              sizes="(max-width: 768px) 84vw, (max-width: 1024px) 46vw, 32vw"
-              className="object-cover"
-              loading="lazy"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#FBF4F2] to-[#F4E1DF] px-6 text-center">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D59F9D] bg-white/90 text-[#A85558]">
-                <Camera className="h-5 w-5" strokeWidth={1.6} />
-              </span>
-              <p className="mt-3 font-serif text-xl text-[#2B2A28]">
-                Photo coming soon
-              </p>
-              <p className="mt-1 text-xs text-[#5E5A59]">
-                After — Consented patient image
-              </p>
-            </div>
-          )}
+          <Image
+            src={item.afterImage}
+            alt={item.afterAlt}
+            fill
+            sizes="(max-width: 768px) 84vw, (max-width: 1024px) 46vw, 25vw"
+            className="object-cover"
+            loading="lazy"
+          />
         </div>
 
         {/* BEFORE layer (clipped by position%) */}
@@ -78,28 +97,14 @@ function BeforeAfterCard({ item }: { item: ResultCase }) {
           className="absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          {item.beforeImage ? (
-            <Image
-              src={item.beforeImage}
-              alt={item.beforeAlt}
-              fill
-              sizes="(max-width: 768px) 84vw, (max-width: 1024px) 46vw, 32vw"
-              className="object-cover"
-              loading="lazy"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#E6BFBD]/60 to-[#D59F9D]/40 px-6 text-center">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#A85558]/40 bg-white/85 text-[#2B2A28]">
-                <Camera className="h-5 w-5" strokeWidth={1.6} />
-              </span>
-              <p className="mt-3 font-serif text-xl text-[#2B2A28]">
-                Photo coming soon
-              </p>
-              <p className="mt-1 text-xs text-[#5E5A59]">
-                Before — Consented patient image
-              </p>
-            </div>
-          )}
+          <Image
+            src={item.beforeImage}
+            alt={item.beforeAlt}
+            fill
+            sizes="(max-width: 768px) 84vw, (max-width: 1024px) 46vw, 25vw"
+            className="object-cover"
+            loading="lazy"
+          />
         </div>
 
         {/* Labels */}
@@ -127,7 +132,10 @@ function BeforeAfterCard({ item }: { item: ResultCase }) {
           min={8}
           max={92}
           value={position}
-          onChange={(e) => setPosition(Number(e.target.value))}
+          onChange={(e) => {
+            setManualOverride(true);
+            setPosition(Number(e.target.value));
+          }}
           aria-label={`Before and after comparison slider for ${item.title}`}
           className="sr-only"
         />
@@ -155,12 +163,44 @@ function BeforeAfterCard({ item }: { item: ResultCase }) {
 }
 
 export function ResultsSection() {
+  const { reducedMotion } = useSmoothScroll();
   const [activeFilter, setActiveFilter] = useState<ResultFilterCategory>("All");
+  const [carouselPaused, setCarouselPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   const filtered =
     activeFilter === "All"
       ? resultCases
       : resultCases.filter((c) => c.category === activeFilter);
+
+  // Auto-advance horizontal carousel on mobile/tablet viewports where overflow exists
+  useEffect(() => {
+    if (reducedMotion || carouselPaused) return;
+    const el = trackRef.current;
+    if (!el) return;
+
+    const timer = window.setInterval(() => {
+      if (!el || el.scrollWidth <= el.clientWidth + 8) return;
+      const step = Math.min(340, el.clientWidth * 0.84);
+      const nearEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 20;
+      el.scrollTo({
+        left: nearEnd ? 0 : el.scrollLeft + step,
+        behavior: "smooth",
+      });
+    }, 3400);
+
+    return () => window.clearInterval(timer);
+  }, [activeFilter, carouselPaused, reducedMotion]);
+
+  const slideResults = (direction: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.min(340, el.clientWidth * 0.84);
+    el.scrollBy({
+      left: direction * step,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  };
 
   return (
     <section id="results" className="bg-[#FBF4F2] py-16 sm:py-20 lg:py-24">
@@ -180,41 +220,69 @@ export function ResultsSection() {
           </div>
         </Reveal>
 
-        {/* Pill filter tabs */}
-        <div
-          role="tablist"
-          aria-label="Filter results by concern"
-          className="mt-8 flex items-center gap-2 overflow-x-auto pb-2"
-        >
-          {resultFilterCategories.map((category) => {
-            const active = activeFilter === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveFilter(category)}
-                className={`inline-flex h-11 shrink-0 items-center rounded-full px-5 text-xs font-semibold uppercase tracking-[0.12em] transition-all ${
-                  active
-                    ? "bg-[#A85558] text-white shadow-sm"
-                    : "border border-[#D59F9D]/55 bg-white text-[#2B2A28] hover:border-[#A85558] hover:text-[#A85558]"
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
+        {/* Pill filter tabs + mobile/tablet arrows */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label="Filter results by concern"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"
+          >
+            {resultFilterCategories.map((category) => {
+              const active = activeFilter === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveFilter(category)}
+                  className={`inline-flex h-11 shrink-0 items-center rounded-full px-5 text-xs font-semibold uppercase tracking-[0.12em] transition-all ${
+                    active
+                      ? "bg-[#A85558] text-white shadow-sm"
+                      : "border border-[#D59F9D]/55 bg-white text-[#2B2A28] hover:border-[#A85558] hover:text-[#A85558]"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={() => slideResults(-1)}
+              aria-label="Previous result card"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D59F9D]/70 bg-white text-[#2B2A28]"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={() => slideResults(1)}
+              aria-label="Next result card"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D59F9D]/70 bg-white text-[#2B2A28]"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          </div>
         </div>
 
-        {/* Mobile: swipeable snap gallery (next card partly visible). Tablet: 2 col, Desktop: 4 col */}
-        <div className="mt-8 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0 lg:grid-cols-4">
-          {filtered.map((item) => (
+        {/* Mobile: auto-rotating swipeable snap gallery (no scrollbar). Tablet: 2 col, Desktop: 4 col */}
+        <div
+          ref={trackRef}
+          onMouseEnter={() => setCarouselPaused(true)}
+          onMouseLeave={() => setCarouselPaused(false)}
+          onTouchStart={() => setCarouselPaused(true)}
+          onTouchEnd={() => setCarouselPaused(false)}
+          className="no-scrollbar mt-7 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0 lg:grid-cols-4"
+        >
+          {filtered.map((item, idx) => (
             <div
               key={item.id}
               className="w-[82vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink"
             >
-              <BeforeAfterCard item={item} />
+              <BeforeAfterCard item={item} index={idx} />
             </div>
           ))}
         </div>

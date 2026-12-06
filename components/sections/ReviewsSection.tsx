@@ -55,24 +55,30 @@ export function ReviewsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
 
-  // Auto-scroll smoothly, pausing on hover/touch or reduced motion
+  // Seamless continuous auto-rotation, pausing on hover/touch or reduced motion
   useEffect(() => {
     if (reducedMotion || paused) return;
     const el = trackRef.current;
     if (!el) return;
 
-    const timer = window.setInterval(() => {
-      if (!el) return;
-      const step = Math.min(360, el.clientWidth * 0.85);
-      const nearEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 24;
-      if (nearEnd) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: step, behavior: "smooth" });
-      }
-    }, 3600);
+    let floatPos = el.scrollLeft;
+    let rafId = 0;
 
-    return () => window.clearInterval(timer);
+    const tick = () => {
+      if (!el) return;
+      const half = el.scrollWidth / 2;
+      if (half > 0) {
+        floatPos += 0.55;
+        if (floatPos >= half) {
+          floatPos -= half;
+        }
+        el.scrollLeft = floatPos;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, [paused, reducedMotion]);
 
   const slideBy = (direction: -1 | 1) => {
@@ -84,6 +90,8 @@ export function ReviewsSection() {
       behavior: reducedMotion ? "auto" : "smooth",
     });
   };
+
+  const loopedReviews = [...googleReviews, ...googleReviews];
 
   return (
     <section id="reviews" className="bg-[#F4E1DF]/55 py-16 sm:py-20 lg:py-24">
@@ -139,19 +147,22 @@ export function ReviewsSection() {
           </div>
         </Reveal>
 
-        {/* Carousel: ~1 card on phone, 2 on tablet, 3-4 on desktop */}
+        {/* Continuous auto-rotating carousel without scrollbar */}
         <div
           ref={trackRef}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={() => setPaused(true)}
           onTouchEnd={() => setPaused(false)}
-          className="mt-9 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4"
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+          className="no-scrollbar mt-9 flex gap-4 overflow-x-auto pb-2"
         >
-          {googleReviews.map((review) => (
+          {loopedReviews.map((review, idx) => (
             <article
-              key={review.id}
-              className="flex w-[85vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-[22px] border border-[#D59F9D]/35 bg-white p-6 shadow-[0_10px_28px_rgba(43,42,40,0.04)] sm:w-[46vw] md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] lg:max-w-none"
+              key={`${review.id}-${idx}`}
+              aria-hidden={idx >= googleReviews.length}
+              className="flex w-[85vw] max-w-[340px] shrink-0 flex-col justify-between rounded-[22px] border border-[#D59F9D]/35 bg-white p-6 shadow-[0_10px_28px_rgba(43,42,40,0.04)] sm:w-[46vw] md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] lg:max-w-none"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -175,8 +186,8 @@ export function ReviewsSection() {
                   className="mt-3.5 flex items-center gap-0.5 text-[#FBBC04]"
                   aria-label={`${review.rating} out of 5 stars`}
                 >
-                  {Array.from({ length: review.rating }).map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-current" />
+                  {Array.from({ length: review.rating }).map((_, starIdx) => (
+                    <Star key={starIdx} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
 

@@ -1,13 +1,56 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Camera, GraduationCap, Quote } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, GraduationCap, Quote } from "lucide-react";
 import { doctorInfo } from "@/content/clinic";
 import { clinicImages } from "@/content/images";
 import { Reveal, SectionEyebrow } from "../EditorialPrimitives";
+import { useSmoothScroll } from "../Providers";
 
 export function AboutDoctorSection() {
   const interior = clinicImages.clinicInterior;
+  const { reducedMotion } = useSmoothScroll();
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+
+  // Seamless continuous auto-rotation for clinic & equipment gallery
+  useEffect(() => {
+    if (reducedMotion || paused) return;
+    const el = galleryRef.current;
+    if (!el) return;
+
+    let floatPos = el.scrollLeft;
+    let rafId = 0;
+
+    const tick = () => {
+      if (!el) return;
+      const half = el.scrollWidth / 2;
+      if (half > 0) {
+        floatPos += 0.6;
+        if (floatPos >= half) {
+          floatPos -= half;
+        }
+        el.scrollLeft = floatPos;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [paused, reducedMotion]);
+
+  const slideGallery = (direction: -1 | 1) => {
+    const el = galleryRef.current;
+    if (!el) return;
+    const step = 320;
+    el.scrollBy({
+      left: direction * step,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  };
+
+  const loopedGallery = [...clinicImages.clinicGallery, ...clinicImages.clinicGallery];
 
   return (
     <section className="bg-white py-16 sm:py-20 lg:py-24">
@@ -119,25 +162,50 @@ export function AboutDoctorSection() {
           </div>
         </Reveal>
 
-        {/* Part 3: Inside the Clinic & Equipment gallery (all real uploaded clinic photos matched to their exact aspect ratios) */}
+        {/* Part 3: Auto-rotating Clinic & Equipment Gallery (no scrollbar) */}
         <Reveal delay={0.1} className="mt-14">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <SectionEyebrow label="Inside Doctor Skinn Clinic" />
               <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-normal text-[#2B2A28]">
                 Clinic spaces & clinical equipment
               </h3>
             </div>
-            <p className="text-xs text-[#5E5A59]">
-              Scroll to explore our Ravet consultation & laser suite
-            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => slideGallery(-1)}
+                aria-label="Previous clinic photo"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D59F9D]/70 bg-[#FBF4F2] text-[#2B2A28] transition-colors hover:border-[#A85558] hover:text-[#A85558]"
+              >
+                <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={() => slideGallery(1)}
+                aria-label="Next clinic photo"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D59F9D]/70 bg-[#FBF4F2] text-[#2B2A28] transition-colors hover:border-[#A85558] hover:text-[#A85558]"
+              >
+                <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
           </div>
 
-          <div className="mt-6 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 sm:mx-0 sm:px-0">
-            {clinicImages.clinicGallery.map((photo) => (
+          <div
+            ref={galleryRef}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onTouchStart={() => setPaused(true)}
+            onTouchEnd={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+            className="no-scrollbar mt-6 -mx-4 px-4 flex gap-4 overflow-x-auto pb-2 sm:mx-0 sm:px-0"
+          >
+            {loopedGallery.map((photo, idx) => (
               <figure
-                key={photo.id}
-                className="shrink-0 snap-start overflow-hidden rounded-[22px] border border-[#D59F9D]/40 bg-[#FBF4F2] p-2.5 shadow-2xs"
+                key={`${photo.id}-${idx}`}
+                aria-hidden={idx >= clinicImages.clinicGallery.length}
+                className="shrink-0 overflow-hidden rounded-[22px] border border-[#D59F9D]/40 bg-[#FBF4F2] p-2.5 shadow-2xs"
               >
                 <div
                   className={`relative h-64 sm:h-72 overflow-hidden rounded-[16px] bg-white ${
@@ -152,7 +220,7 @@ export function AboutDoctorSection() {
                     fill
                     sizes="(max-width: 640px) 72vw, 340px"
                     className="object-cover"
-                    loading="lazy"
+                    loading="eager"
                   />
                 </div>
                 <figcaption className="mt-2.5 px-1.5 pb-0.5 max-w-[260px]">
