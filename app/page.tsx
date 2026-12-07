@@ -27,10 +27,10 @@ export default function HomePage() {
     <>
       <HeroSection />
       <SpecializationSection />
-      <AboutDoctorSection />
-      <StatsSection />
       <TreatmentMarquee />
       <TreatmentsSection />
+      <StatsSection />
+      <AboutDoctorSection />
       <PreWeddingSection />
       <ResultsSection />
       <WhyChooseSection />
