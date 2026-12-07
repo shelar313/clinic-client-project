@@ -2,15 +2,45 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Camera, ChevronLeft, ChevronRight, GraduationCap, Quote } from "lucide-react";
-import { doctorInfo } from "@/content/clinic";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Droplets,
+  GraduationCap,
+  Leaf,
+  Quote,
+  Sparkles,
+} from "lucide-react";
+import { clinicInfo, doctorInfo } from "@/content/clinic";
 import { clinicImages } from "@/content/images";
 import { Reveal, SectionEyebrow } from "../EditorialPrimitives";
 import { useSmoothScroll } from "../Providers";
 
+const clinicPillars = [
+  {
+    icon: Leaf,
+    title: "Ayurveda + Clinical Dermatology",
+    detail:
+      "Uniting 15+ years of Ayurvedic perspective with evidence-based dermatology for lasting skin balance.",
+  },
+  {
+    icon: Droplets,
+    title: "Root-Cause Hair & Scalp Care",
+    detail:
+      "Detailed evaluation of nutrition, stress, hormones, and scalp health paired with PRP/GFC & hair fillers.",
+  },
+  {
+    icon: Sparkles,
+    title: "Precision Laser & Medi-Facials",
+    detail:
+      "Triple-wavelength cooling diode laser and targeted facials calibrated specifically for Indian skin.",
+  },
+];
+
 export function AboutDoctorSection() {
-  const interior = clinicImages.clinicInterior;
-  const { reducedMotion } = useSmoothScroll();
+  const { reducedMotion, scrollTo } = useSmoothScroll();
   const galleryRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
 
@@ -55,7 +85,7 @@ export function AboutDoctorSection() {
   return (
     <section className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Part 1: Clinic intro (text before image on mobile) */}
+        {/* Part 1: Clinic intro + Structured Clinical Approach UI card */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-6">
             <SectionEyebrow label="About the Clinic" />
@@ -69,36 +99,63 @@ export function AboutDoctorSection() {
             </div>
             <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-[#D59F9D]/60 bg-[#FBF4F2] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#2B2A28]">
               <span className="h-2 w-2 rounded-full bg-[#A85558]" />
-              15+ Years Experience · Holistic & Clinical Care
+              15+ Years Experience · Holistic &amp; Clinical Care
             </div>
           </Reveal>
 
-          {/* Adjusted portrait 3:4 frame for treatment-room.jpg (768x1024) */}
-          <Reveal delay={0.1} className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-[420px] overflow-hidden rounded-[26px] border border-[#D59F9D]/45 bg-[#FBF4F2] p-3 shadow-[0_18px_46px_rgba(43,42,40,0.06)]">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-[#F4E1DF]">
-                {interior.src ? (
-                  <Image
-                    src={interior.src}
-                    alt={interior.alt}
-                    fill
-                    sizes="(max-width: 1024px) 92vw, 420px"
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
-                    <Camera className="h-6 w-6 text-[#A85558]" strokeWidth={1.6} />
-                    <p className="mt-3 font-serif text-xl text-[#2B2A28]">
-                      {interior.placeholderTitle}
-                    </p>
-                  </div>
-                )}
+          {/* Clean editorial UI panel replacing the treatment-room photo */}
+          <Reveal delay={0.08} className="lg:col-span-6">
+            <div className="rounded-[26px] border border-[#D59F9D]/45 bg-[#FFF9F7] p-6 sm:p-8 shadow-[0_14px_40px_rgba(43,42,40,0.05)]">
+              <div className="flex items-center justify-between border-b border-[#D59F9D]/30 pb-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85558]">
+                  The Doctor Skinn Approach
+                </p>
+                <span className="rounded-full border border-[#D59F9D]/55 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2B2A28]">
+                  Ravet · PCMC
+                </span>
               </div>
 
-              <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs text-[#5E5A59]">
-                <span>Treatment Suite · Yashada Windsong, Ravet</span>
-                <span className="font-medium text-[#A85558]">PCMC, Pune</span>
+              <div className="mt-5 space-y-4">
+                {clinicPillars.map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div
+                      key={pillar.title}
+                      className="flex items-start gap-4 rounded-2xl border border-[#D59F9D]/30 bg-white p-4 transition-colors hover:border-[#A85558]/45"
+                    >
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4E1DF]/80 text-[#A85558]">
+                        <Icon className="h-4 w-4" strokeWidth={1.75} />
+                      </span>
+                      <div>
+                        <h3 className="font-serif text-xl font-medium text-[#2B2A28]">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-[#5E5A59] sm:text-sm">
+                          {pillar.detail}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#D59F9D]/30 pt-4 text-xs">
+                <span className="font-medium text-[#5E5A59]">
+                  {clinicInfo.hours} · Yashada Windsong, Ravet
+                </span>
+                <Link
+                  href="#contact-booking"
+                  onClick={(e) => {
+                    if (window.location.pathname === "/") {
+                      e.preventDefault();
+                      scrollTo("#contact-booking");
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#A85558] hover:text-[#8F4447] transition-colors"
+                >
+                  Schedule a Consultation
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </Link>
               </div>
             </div>
           </Reveal>
@@ -168,7 +225,7 @@ export function AboutDoctorSection() {
             <div>
               <SectionEyebrow label="Inside Doctor Skinn Clinic" />
               <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-normal text-[#2B2A28]">
-                Clinic spaces & clinical equipment
+                Clinic spaces &amp; clinical equipment
               </h3>
             </div>
             <div className="flex items-center gap-2">

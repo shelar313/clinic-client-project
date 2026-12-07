@@ -152,16 +152,15 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Attached bottom white card with exact degrees + badge */}
+              {/* Attached bottom white card with concise certification line + badge */}
               <div className="flex flex-col gap-3 border-t border-[#D59F9D]/25 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="font-serif text-xl font-medium text-[#2B2A28]">
                     {doctorInfo.name}
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-[#5E5A59]">
-                    BAMS · MSc in Facial Aesthetics &amp; Trichology · Fellowship in
-                    Medical Cosmetology (Germany) · Ex. Medical Officer, Y.C.M.
-                    Hospital
+                    Certified in Clinical Dermatology, Cosmetology &amp;
+                    Trichology
                   </p>
                 </div>
 
