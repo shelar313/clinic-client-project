@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, Calendar, MessageCircle } from "lucide-react";
+import { Menu, X, Calendar, MessageCircle, Phone } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { clinicInfo } from "@/content/clinic";
 import { clinicImages } from "@/content/images";
@@ -73,10 +73,50 @@ export function Header() {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-[#FBF4F2]/92 backdrop-blur-md shadow-[0_8px_28px_rgba(43,42,40,0.07)] border-b border-[#D59F9D]/30"
-            : "bg-[#FBF4F2]/85 backdrop-blur-sm border-b border-[#D59F9D]/20"
+            ? "bg-white/95 backdrop-blur-md shadow-[0_8px_28px_rgba(43,42,40,0.07)] border-b border-[#D59F9D]/25"
+            : "bg-white/90 backdrop-blur-sm border-b border-[#D59F9D]/20"
         }`}
       >
+        {/* Top thin clinic info bar (matching reference desktop top bar) */}
+        <div className="hidden md:block border-b border-[#D59F9D]/20 bg-[#FBF4F2]/90">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-[11px] font-medium tracking-wide text-[#5E5A59] lg:px-8">
+            <div className="flex items-center gap-3">
+              <span className="font-semibold uppercase tracking-[0.14em] text-[#2B2A28]">
+                {clinicInfo.name}
+              </span>
+              <span aria-hidden="true" className="text-[#D59F9D]">
+                ·
+              </span>
+              <span>Ravet, Pune</span>
+              <span aria-hidden="true" className="text-[#D59F9D]">
+                ·
+              </span>
+              <span>Clinic: {clinicInfo.hours}</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <a
+                href={clinicInfo.phoneHref}
+                className="inline-flex items-center gap-1.5 hover:text-[#A85558] transition-colors"
+              >
+                <Phone className="h-3 w-3 text-[#A85558]" strokeWidth={1.8} />
+                {clinicInfo.phone}
+              </a>
+              <span aria-hidden="true" className="text-[#D59F9D]">
+                |
+              </span>
+              <a
+                href={getDefaultWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#A85558] transition-colors"
+              >
+                <MessageCircle className="h-3 w-3 text-[#25D366]" strokeWidth={2} />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -97,14 +137,14 @@ export function Header() {
               <span className="block truncate font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#2B2A28]">
                 {clinicInfo.name}
               </span>
-              <span className="block truncate text-[10px] font-medium uppercase tracking-[0.22em] text-[#5E5A59]">
+              <span className="block truncate text-[10px] font-medium uppercase tracking-[0.2em] text-[#5E5A59]">
                 {clinicInfo.tagline}
               </span>
             </div>
           </Link>
 
           <nav
-            className="hidden lg:flex items-center gap-6"
+            className="hidden lg:flex items-center gap-5"
             aria-label="Primary navigation"
           >
             {navLinks.map((item) => {
@@ -130,8 +170,9 @@ export function Header() {
             <Link
               href={pathname === "/" ? "#contact-booking" : "/contact#contact-booking"}
               onClick={handleBookClick}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#A85558] px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(168,85,88,0.25)] transition-all hover:bg-[#8F4447] active:scale-[0.97]"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#2B2A28] px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(43,42,40,0.18)] transition-all hover:bg-[#A85558] active:scale-[0.97]"
             >
+              <Calendar className="h-4 w-4" strokeWidth={1.75} />
               Book Appointment
             </Link>
           </nav>

@@ -50,6 +50,16 @@ export const clinicImages = {
     height: 584,
   },
 
+  services: {
+    skinRejuvenation: "/images/services/skin-rejuvenation.jpg",
+    hairRestoration: "/images/services/hair-restoration.jpg",
+    laserAesthetic: "/images/services/laser-aesthetic.jpg",
+    dermatology: "/images/services/dermatology-care.jpg",
+    bridal: "/images/services/bridal-prewedding.jpg",
+    acneScar: "/images/services/acne-scar-care.jpg",
+    pigmentation: "/images/services/pigmentation-care.jpg",
+  },
+
   clinicGallery: [
     {
       id: "diode-laser",

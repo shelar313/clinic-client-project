@@ -1,15 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronDown, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Calendar, Check, ChevronDown, Sparkles } from "lucide-react";
 import { signatureFacials, treatmentCategories } from "@/content/treatments";
+import { clinicImages } from "@/content/images";
 import { buildTreatmentWhatsAppUrl } from "@/lib/whatsapp";
-import { Reveal, SectionEyebrow } from "../EditorialPrimitives";
+import { Reveal } from "../EditorialPrimitives";
+
+const categoryImageMap: Record<string, { src: string; eyebrow: string }> = {
+  "skin-rejuvenation": {
+    src: clinicImages.services.skinRejuvenation,
+    eyebrow: "In-Clinic Care",
+  },
+  "hair-restoration": {
+    src: clinicImages.services.hairRestoration,
+    eyebrow: "Trichology & Scalp",
+  },
+  "advanced-aesthetic": {
+    src: clinicImages.services.laserAesthetic,
+    eyebrow: "Precision Laser",
+  },
+  "dermatology-fungal": {
+    src: clinicImages.services.dermatology,
+    eyebrow: "Clinical Dermatology",
+  },
+  "bridal-pre-wedding": {
+    src: clinicImages.services.bridal,
+    eyebrow: "Pre-Wedding Care",
+  },
+  "acne-scar": {
+    src: clinicImages.services.acneScar,
+    eyebrow: "Clarifying Therapy",
+  },
+  "pigmentation-tanning": {
+    src: clinicImages.services.pigmentation,
+    eyebrow: "Tone & Glow",
+  },
+};
 
 export function TreatmentsSection() {
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
-    [treatmentCategories[0].id]: true,
-  });
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const toggleCategory = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -18,26 +49,30 @@ export function TreatmentsSection() {
   return (
     <section
       id="treatments"
-      className="bg-[#F4E1DF]/60 py-16 sm:py-20 lg:py-24"
+      className="bg-[#F4E1DF]/50 py-16 sm:py-20 lg:py-24 border-y border-[#D59F9D]/25"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <SectionEyebrow label="Clinical Services" />
-            <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.85rem]">
-              Seven focused areas of{" "}
-              <em className="italic text-[#A85558]">skin, hair & laser</em> care.
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A85558]">
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
+              Disciplines of Care
+            </p>
+            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.95rem]">
+              Doctor Skinn Specialties
             </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#5E5A59] sm:text-base">
+              Evidence-based skin, hair &amp; laser protocols personally evaluated
+              and guided by Dr. Namrata Yashwant Bhosale.
+            </p>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-[#5E5A59]">
-            Planned after consultation. Tap any category to enquire on WhatsApp.
-          </p>
-        </div>
+        </Reveal>
 
-        {/* 1 col phone, 2 col tablet, 3 col desktop (7th card spans full width gracefully on lg) */}
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {/* Clean visual service cards matching skincos.in layout */}
+        <div className="mt-11 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {treatmentCategories.map((category, idx) => {
             const isExpanded = Boolean(expandedIds[category.id]);
+            const media = categoryImageMap[category.id];
             const isSeventh = idx === treatmentCategories.length - 1;
 
             return (
@@ -48,81 +83,113 @@ export function TreatmentsSection() {
               >
                 <article
                   id={category.id}
-                  className={`flex h-full flex-col justify-between rounded-[24px] border border-[#D59F9D]/45 bg-white p-6 sm:p-7 shadow-[0_10px_32px_rgba(43,42,40,0.04)] transition-shadow hover:shadow-[0_16px_40px_rgba(43,42,40,0.08)] ${
-                    isSeventh ? "lg:flex-row lg:items-center lg:gap-10" : ""
+                  className={`flex h-full flex-col overflow-hidden rounded-[22px] border border-[#D59F9D]/45 bg-white shadow-[0_10px_30px_rgba(43,42,40,0.04)] transition-all hover:shadow-[0_16px_40px_rgba(43,42,40,0.08)] ${
+                    isSeventh ? "lg:flex-row" : ""
                   }`}
                 >
-                  <div className={isSeventh ? "lg:w-5/12" : ""}>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-serif text-2xl italic text-[#D59F9D]">
-                        0{idx + 1}
-                      </span>
-                      <span className="rounded-full bg-[#FBF4F2] border border-[#D59F9D]/40 px-3 py-1 text-[11px] font-medium text-[#5E5A59]">
-                        {category.services.length} services
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 font-serif text-2xl font-medium text-[#2B2A28]">
-                      {category.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5E5A59]">
-                      {category.summary}
-                    </p>
+                  {/* Top visual service image */}
+                  <div
+                    className={`relative overflow-hidden bg-[#F4E1DF] ${
+                      isSeventh
+                        ? "aspect-[16/10] lg:aspect-auto lg:w-5/12 lg:min-h-[300px]"
+                        : "aspect-[16/10] w-full"
+                    }`}
+                  >
+                    <Image
+                      src={media.src}
+                      alt={category.title}
+                      fill
+                      sizes={
+                        isSeventh
+                          ? "(max-width: 1024px) 92vw, 42vw"
+                          : "(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                      }
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      loading="lazy"
+                    />
                   </div>
 
-                  <div className={isSeventh ? "lg:w-7/12" : "mt-5 flex-1 flex flex-col justify-between"}>
-                    {/* Mobile collapsible toggle */}
-                    <button
-                      type="button"
-                      onClick={() => toggleCategory(category.id)}
-                      aria-expanded={isExpanded}
-                      aria-controls={`list-${category.id}`}
-                      className="mt-4 flex h-11 w-full items-center justify-between rounded-full border border-[#D59F9D]/45 bg-[#FBF4F2] px-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#2B2A28] md:hidden"
-                    >
-                      <span>
-                        {isExpanded ? "Hide treatments" : "View all treatments"}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 text-[#A85558] transition-transform duration-200 ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
+                  {/* Card body */}
+                  <div
+                    className={`flex flex-1 flex-col justify-between p-6 ${
+                      isSeventh ? "lg:w-7/12 lg:p-8" : ""
+                    }`}
+                  >
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A85558]">
+                        {media.eyebrow}
+                      </p>
+                      <h3 className="mt-2 font-serif text-2xl font-normal text-[#2B2A28]">
+                        {category.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#5E5A59]">
+                        {category.summary}
+                      </p>
 
-                    {/* Checklist: collapsible on phone, always visible on tablet/desktop */}
-                    <ul
-                      id={`list-${category.id}`}
-                      className={`mt-4 gap-x-4 gap-y-2 ${
-                        isExpanded ? "grid" : "hidden md:grid"
-                      } ${
-                        isSeventh
-                          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-                          : "grid-cols-1"
-                      }`}
-                    >
-                      {category.services.map((service) => (
-                        <li
-                          key={service}
-                          className="flex items-start gap-2.5 text-sm text-[#2B2A28]/90"
+                      {/* Clean expandable list of all procedures inside this specialty */}
+                      <button
+                        type="button"
+                        onClick={() => toggleCategory(category.id)}
+                        aria-expanded={isExpanded}
+                        aria-controls={`list-${category.id}`}
+                        className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-[#D59F9D]/55 bg-[#FBF4F2] px-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2B2A28] transition-colors hover:border-[#A85558] hover:text-[#A85558]"
+                      >
+                        <span>
+                          {isExpanded
+                            ? "Hide treatments"
+                            : `View ${category.services.length} treatments`}
+                        </span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 text-[#A85558] transition-transform duration-200 ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {isExpanded && (
+                        <ul
+                          id={`list-${category.id}`}
+                          className={`mt-4 grid gap-x-4 gap-y-1.5 border-t border-[#D59F9D]/25 pt-3 ${
+                            isSeventh
+                              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                              : "grid-cols-1 sm:grid-cols-2"
+                          }`}
                         >
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#A85558]"
-                            strokeWidth={1.85}
-                          />
-                          <span>{service}</span>
-                        </li>
-                      ))}
-                    </ul>
+                          {category.services.map((service) => (
+                            <li
+                              key={service}
+                              className="flex items-start gap-2 text-xs text-[#2B2A28]/90"
+                            >
+                              <Check
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A85558]"
+                                strokeWidth={1.85}
+                              />
+                              <span>{service}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#D59F9D]/25">
+                    <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#D59F9D]/25 pt-4">
                       <a
                         href={buildTreatmentWhatsAppUrl(category.title)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#A85558] px-5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-all hover:bg-[#8F4447] active:scale-[0.97]"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2B2A28] hover:text-[#A85558] transition-colors"
                       >
-                        Book This Treatment
-                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                        WhatsApp Enquiry
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+                      </a>
+
+                      <a
+                        href={buildTreatmentWhatsAppUrl(category.title)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#2B2A28] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#A85558]"
+                      >
+                        <Calendar className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        Book Now
                       </a>
                     </div>
                   </div>
@@ -132,9 +199,9 @@ export function TreatmentsSection() {
           })}
         </div>
 
-        {/* Signature Medi-Facials highlight from clinic brochure */}
+        {/* Signature Medi-Facials highlight */}
         <Reveal delay={0.08} className="mt-10">
-          <div className="rounded-[24px] border border-[#D59F9D]/50 bg-white p-6 sm:p-8 shadow-[0_10px_30px_rgba(43,42,40,0.04)]">
+          <div className="rounded-[22px] border border-[#D59F9D]/45 bg-white p-6 sm:p-8 shadow-[0_10px_30px_rgba(43,42,40,0.04)]">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#D59F9D]/30 pb-4">
               <div className="flex items-center gap-2.5">
                 <Sparkles className="h-4 w-4 text-[#A85558]" strokeWidth={1.75} />
