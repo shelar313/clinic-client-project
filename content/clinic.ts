@@ -30,7 +30,7 @@ export interface ProcessStep {
 export const clinicInfo = {
   name: "Doctor Skinn Clinic",
   fullName: "Doctor Skinn Clinic – Skincare Solutions",
-  tagline: "Skin · Hair · Laser · Cosmetology",
+  tagline: "Skin | Hair | Laser",
   domain: "https://doctorskinnclinic.com",
   locationShort: "Ravet, Pimpri-Chinchwad, Pune",
   serviceAreas: ["Ravet", "Punawale", "Wakad", "Thergaon", "PCMC", "Pune"],

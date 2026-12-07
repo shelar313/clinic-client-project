@@ -117,13 +117,13 @@ export function Header() {
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="group flex items-center gap-3 min-w-0"
+            className="group flex items-center gap-2.5 sm:gap-3 min-w-0"
             aria-label="Doctor Skinn Clinic home"
           >
-            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#D59F9D] bg-white shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
+            <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 overflow-hidden rounded-full border border-[#D59F9D] bg-white shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
               <Image
                 src={clinicImages.brandLogo.src!}
                 alt={clinicImages.brandLogo.alt}
@@ -134,10 +134,10 @@ export function Header() {
               />
             </div>
             <div className="min-w-0">
-              <span className="block truncate font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#2B2A28]">
+              <span className="block truncate font-serif text-[17px] sm:text-xl font-semibold tracking-tight text-[#2B2A28]">
                 {clinicInfo.name}
               </span>
-              <span className="block truncate text-[10px] font-medium uppercase tracking-[0.2em] text-[#5E5A59]">
+              <span className="block truncate text-[10px] font-medium tracking-[0.12em] text-[#5E5A59]">
                 {clinicInfo.tagline}
               </span>
             </div>
@@ -177,21 +177,32 @@ export function Header() {
             </Link>
           </nav>
 
-          {/* Mobile: circular hamburger button ONLY (no call icon) */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            className="lg:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D59F9D]/70 bg-white/90 text-[#2B2A28] shadow-sm transition-transform active:scale-95"
-          >
-            <Menu className="h-5 w-5" strokeWidth={1.75} />
-          </button>
+          {/* Mobile: Book pill + hamburger button (no call icon) */}
+          <div className="flex items-center gap-2 shrink-0 lg:hidden">
+            <Link
+              href={pathname === "/" ? "#contact-booking" : "/contact#contact-booking"}
+              onClick={handleBookClick}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#2B2A28] px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#A85558] active:scale-[0.97]"
+            >
+              <Calendar className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <span>Book</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D59F9D]/60 bg-[#FBF4F2] text-[#2B2A28] shadow-2xs transition-transform active:scale-95"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Full-screen charcoal mobile drawer */}
+      {/* Full-screen warm blush-ivory mobile drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -203,11 +214,11 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24 }}
-            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#2B2A28] text-[#FBF4F2] px-6 py-5 overflow-y-auto lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col justify-between bg-gradient-to-b from-[#FBF4F2] via-[#FFF9F7] to-[#F4E1DF] text-[#2B2A28] px-6 py-5 overflow-y-auto lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-[#D59F9D]/20 pb-4">
+            <div className="flex items-center justify-between border-b border-[#D59F9D]/35 pb-4">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 overflow-hidden rounded-full border border-[#D59F9D]/80 bg-white">
+                <div className="h-10 w-10 overflow-hidden rounded-full border border-[#D59F9D] bg-white shadow-2xs">
                   <Image
                     src={clinicImages.brandLogo.src!}
                     alt={clinicImages.brandLogo.alt}
@@ -217,10 +228,10 @@ export function Header() {
                   />
                 </div>
                 <div>
-                  <p className="font-serif text-lg font-medium text-[#FBF4F2]">
+                  <p className="font-serif text-lg font-medium text-[#2B2A28]">
                     {clinicInfo.name}
                   </p>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#D59F9D]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A85558]">
                     Ravet · Pune
                   </p>
                 </div>
@@ -230,7 +241,7 @@ export function Header() {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D59F9D]/40 bg-[#FBF4F2]/10 text-[#FBF4F2] transition-transform active:scale-95"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D59F9D]/65 bg-white text-[#2B2A28] shadow-xs transition-transform active:scale-95"
               >
                 <X className="h-5 w-5" strokeWidth={1.75} />
               </button>
@@ -249,12 +260,12 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className={`flex items-baseline justify-between py-2 border-b border-white/10 font-serif text-3xl transition-colors ${
-                        active ? "text-[#D59F9D] italic" : "text-[#FBF4F2] hover:text-[#D59F9D]"
+                      className={`flex items-baseline justify-between py-2.5 border-b border-[#D59F9D]/30 font-serif text-3xl transition-colors ${
+                        active ? "text-[#A85558] italic font-medium" : "text-[#2B2A28] hover:text-[#A85558]"
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-sans text-xs tracking-widest text-white/40">
+                      <span className="font-sans text-xs tracking-widest text-[#A85558]/70">
                         0{idx + 1}
                       </span>
                     </Link>
@@ -263,11 +274,11 @@ export function Header() {
               })}
             </nav>
 
-            <div className="space-y-3 pt-4 border-t border-[#D59F9D]/20">
+            <div className="space-y-3 pt-4 border-t border-[#D59F9D]/35">
               <Link
                 href={pathname === "/" ? "#contact-booking" : "/contact#contact-booking"}
                 onClick={handleBookClick}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#A85558] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#8F4447]"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#A85558] px-6 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(168,85,88,0.25)] transition-colors hover:bg-[#8F4447]"
               >
                 <Calendar className="h-4 w-4" strokeWidth={1.75} />
                 Book Appointment
@@ -278,9 +289,9 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#D59F9D]/50 bg-white/5 px-6 text-sm font-semibold text-[#FBF4F2] transition-colors hover:bg-white/10"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#D59F9D] bg-white px-6 text-sm font-semibold text-[#2B2A28] shadow-2xs transition-colors hover:border-[#A85558] hover:text-[#A85558]"
               >
-                <MessageCircle className="h-4 w-4 text-[#25D366]" strokeWidth={1.75} />
+                <MessageCircle className="h-4 w-4 text-[#25D366]" strokeWidth={2} />
                 WhatsApp Us
               </a>
             </div>
