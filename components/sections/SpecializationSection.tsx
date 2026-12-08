@@ -19,16 +19,6 @@ const specializations = [
       "Doctor-led clinical treatments focused on skin clarity, acne & scar repair, pigmentation control, chemical peeling, and natural facial rejuvenation.",
   },
   {
-    id: "trichologist",
-    icon: ShieldCheck,
-    eyebrow: "Scientific Trichology & Scalp Care",
-    title: "Trichology & Hair Care",
-    image: clinicImages.services.hairRestoration,
-    imageAlt: "Trichology scalp diagnostics and hair restoration consultation",
-    description:
-      "Root-cause scalp diagnostics and regenerative therapies including Hair PRP, GFC, DR. CYJ hair fillers, stem cell care, and FUE guidance.",
-  },
-  {
     id: "cosmetologist",
     icon: Heart,
     eyebrow: "Precision Laser & Medi-Facials",
@@ -37,6 +27,16 @@ const specializations = [
     imageAlt: "Cosmetology and contact-cooled laser treatment session",
     description:
       "Ayurveda-informed cosmetology paired with triple-wavelength diode laser hair reduction and bespoke medi-facials calibrated for Indian skin.",
+  },
+  {
+    id: "trichologist",
+    icon: ShieldCheck,
+    eyebrow: "Scientific Trichology & Scalp Care",
+    title: "Trichology & Hair Care",
+    image: clinicImages.services.hairRestoration,
+    imageAlt: "Trichology scalp diagnostics and hair restoration consultation",
+    description:
+      "Root-cause scalp diagnostics and regenerative therapies including Hair PRP, GFC, DR. CYJ hair fillers, stem cell care, and FUE guidance.",
   },
 ];
 
