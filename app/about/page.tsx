@@ -9,7 +9,7 @@ import { ContactBookingSection } from "@/components/sections/ContactBookingSecti
 export const metadata: Metadata = buildPageMetadata({
   title: "About Dr. Namrata Yashwant Bhosale | Doctor Skinn Clinic, Ravet Pune",
   description:
-    "Meet Dr. Namrata Yashwant Bhosale (BAMS, MSc in Facial Aesthetics & Trichology, Fellowship in Medical Cosmetology, Germany) with 15+ years experience at Doctor Skinn Clinic, Ravet.",
+    "Meet Dr. Namrata Yashwant Bhosale (Certified in Clinical Dermatology, Cosmetology & Trichology) with 15+ years experience at Doctor Skinn Clinic, Ravet.",
   path: "/about",
 });
 

@@ -100,7 +100,7 @@ export function ReviewsSection() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <SectionEyebrow label="Patient Words" />
-              <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.85rem]">
+              <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold text-[#2B2A28] sm:text-4xl lg:text-[2.85rem]">
                 Trusted by families across{" "}
                 <em className="italic text-[#A85558]">Ravet & PCMC.</em>
               </h2>

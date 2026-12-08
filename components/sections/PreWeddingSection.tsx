@@ -57,7 +57,7 @@ export function PreWeddingSection() {
               Pre-Wedding Excellence
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl leading-[1.1] font-normal text-[#2B2A28] sm:text-4xl lg:text-[3.1rem]">
+            <h2 className="mt-3 font-serif text-3xl leading-[1.1] font-semibold text-[#2B2A28] sm:text-4xl lg:text-[3.1rem]">
               Your Journey to{" "}
               <em className="italic text-[#A85558]">Radiant Wedding Skin</em>
             </h2>

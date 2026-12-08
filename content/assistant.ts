@@ -289,11 +289,13 @@ const intents: KnowledgeIntent[] = [
     ],
     hinglish: ["dag", "daag", "dhabbe", "jhaiya", "jhaiyan", "kala pan", "aankho ke niche"],
     reply: (query, userName) => {
-      const cat = treatmentCategories.find((c) => c.id === "pigmentation-tanning");
+      const catPig = treatmentCategories.find((c) => c.id === "pigmentation");
+      const catTan = treatmentCategories.find((c) => c.id === "tanning-lightening");
+      const combined = [...(catPig?.services ?? []), ...(catTan?.services ?? [])];
       return {
         id: "pigmentation",
-        text: "Pigmentation concerns such as melasma, tanning, freckles, dark circles, or localized darkening need gentle, consistent care so pigment does not rebound.",
-        bullets: cat?.services.slice(0, 8),
+        text: "Pigmentation concerns (melasma, freckles, perioral darkening) and tanning / skin lightening are treated gently and consistently so pigment does not rebound.",
+        bullets: combined.slice(0, 8),
         disclaimer:
           "Dr. Namrata checks pigment depth and triggers before recommending peels, lasers, or medical topicals. No instant or guaranteed results are promised.",
         whatsappCtaLabel: "Discuss Pigmentation on WhatsApp",
@@ -413,7 +415,7 @@ const intents: KnowledgeIntent[] = [
     hinglish: ["kya hota hai", "kya kya hai"],
     reply: () => ({
       id: "all-treatments",
-      text: "Doctor Skinn Clinic covers 7 core treatment areas (45+ clinical services):",
+      text: "Doctor Skinn Clinic covers 8 core treatment areas (45+ clinical services):",
       bullets: treatmentCategories.map((c) => `${c.title} (${c.services.length} services)`),
       whatsappCtaLabel: "Ask About a Treatment on WhatsApp",
       whatsappUrl: buildAssistantWhatsAppUrl("Treatment options enquiry"),

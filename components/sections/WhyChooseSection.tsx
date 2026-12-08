@@ -19,7 +19,7 @@ export function WhyChooseSection() {
               <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
               What&apos;s Special at Doctor Skinn
             </p>
-            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.95rem]">
+            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-semibold text-[#2B2A28] sm:text-4xl lg:text-[2.95rem]">
               Why Choose Doctor Skinn Clinic
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#5E5A59] sm:text-base">
@@ -39,7 +39,7 @@ export function WhyChooseSection() {
                     0{idx + 1}
                   </span>
 
-                  <h3 className="mt-4 font-serif text-2xl leading-snug font-normal text-[#2B2A28]">
+                  <h3 className="mt-4 font-serif text-2xl leading-snug font-semibold text-[#2B2A28]">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#5E5A59]">

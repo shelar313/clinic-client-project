@@ -34,10 +34,22 @@ export const signatureFacials: SignatureFacial[] = [
     idealFor: "Pre-event and bridal skincare",
   },
   {
-    id: "clear-skin-acne",
-    name: "Advance Clear Skin Acne Facial",
-    detail: "Comedone extraction, AHA peel & calming mask",
-    idealFor: "Active acne and congested skin",
+    id: "medi-facial-acne-pigment-glow",
+    name: "Medi-Facial for Acne / Pigmentation / Skin Glow",
+    detail: "Customized clinical cleansing, gentle peel & soothing glow mask",
+    idealFor: "Acne-prone, uneven tone, and dull skin",
+  },
+  {
+    id: "body-polishing",
+    name: "Body Polishing",
+    detail: "Gentle full-body exfoliation and nourishing hydration wrap",
+    idealFor: "Rough texture, dry skin & pre-wedding glow",
+  },
+  {
+    id: "body-lightening",
+    name: "Body Lightening",
+    detail: "Targeted body peels and brightening care for sun tan & dark zones",
+    idealFor: "Uneven body tone, neck, underarms & elbows",
   },
 ];
 
@@ -63,7 +75,7 @@ export const treatmentCategories: TreatmentCategory[] = [
   },
   {
     id: "hair-restoration",
-    title: "Hair Restoration & Hairfall",
+    title: "Hair Restoration Solutions",
     shortTitle: "Hair Restoration",
     summary: "Root-cause scalp care, PRP/GFC, hair fillers & LLLT.",
     available: true,
@@ -83,8 +95,8 @@ export const treatmentCategories: TreatmentCategory[] = [
   },
   {
     id: "advanced-aesthetic",
-    title: "Advanced Aesthetic",
-    shortTitle: "Advanced Aesthetic",
+    title: "Advanced Aesthetics",
+    shortTitle: "Advanced Aesthetics",
     summary: "Triple-wavelength laser hair reduction & aesthetic contouring.",
     available: true,
     services: [
@@ -99,8 +111,8 @@ export const treatmentCategories: TreatmentCategory[] = [
   },
   {
     id: "dermatology-fungal",
-    title: "Dermatology & Fungal Skin",
-    shortTitle: "Clinical Dermatology",
+    title: "Skin Infections & Skin Concerns",
+    shortTitle: "Skin Concerns",
     summary: "Medical care for skin allergies, infections, rashes & warts.",
     available: true,
     services: [
@@ -150,10 +162,10 @@ export const treatmentCategories: TreatmentCategory[] = [
     ],
   },
   {
-    id: "pigmentation-tanning",
-    title: "Pigmentation & Tanning",
-    shortTitle: "Pigmentation & Tanning",
-    summary: "Gentle tone-balancing care for melasma, tan, and dark patches.",
+    id: "pigmentation",
+    title: "Pigmentation",
+    shortTitle: "Pigmentation",
+    summary: "Targeted tone-balancing care for melasma, freckles & dark spots.",
     available: true,
     services: [
       "De-pigmentation Peels",
@@ -162,10 +174,22 @@ export const treatmentCategories: TreatmentCategory[] = [
       "Melasma",
       "Freckles",
       "Carbon Laser Facial",
-      "De-tan Peels",
-      "Intimate Area Brightening",
-      "Underarm/Neck/Knee/Elbow Lightening",
       "Perioral Pigmentation",
+    ],
+  },
+  {
+    id: "tanning-lightening",
+    title: "Tanning & Skin Lightening",
+    shortTitle: "Tanning & Lightening",
+    summary: "Gentle de-tan and brightening protocols for uneven sun-tanned zones.",
+    available: true,
+    services: [
+      "De-tan Peels",
+      "Body Polishing & De-tan",
+      "Underarm Lightening",
+      "Neck / Knee / Elbow Lightening",
+      "Intimate Area Brightening",
+      "Skin Glow & Brightening Care",
     ],
   },
 ];
@@ -173,12 +197,12 @@ export const treatmentCategories: TreatmentCategory[] = [
 export const marqueeTreatmentNames: string[] = [
   "Laser Hair Removal",
   "HydraGlow Facial",
-  "Hair PRP / GFC",
+  "Hair Restoration Solutions",
   "Hollywood Carbon Facial",
-  "DR. CYJ Hair Filler",
+  "Body Polishing",
   "Viral Warts Removal",
-  "Melasma & Pigmentation",
-  "RF Microneedling",
+  "Pigmentation & Melasma",
+  "Tanning & Skin Lightening",
   "Bridal Radiance Ritual",
   "FUE Hair Transplant",
 ];

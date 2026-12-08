@@ -157,7 +157,7 @@ function BeforeAfterCard({
             <span className="text-[#5E5A59]">{item.sessionLabel}</span>
           </div>
 
-          <h3 className="mt-2.5 font-serif text-2xl font-normal text-[#2B2A28]">
+          <h3 className="mt-2.5 font-serif text-2xl font-semibold text-[#2B2A28]">
             {item.title}
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-[#5E5A59]">
@@ -238,7 +238,7 @@ export function ResultsSection() {
                 <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
                 Clinical Documentation
               </p>
-              <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.95rem]">
+              <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-semibold text-[#2B2A28] sm:text-4xl lg:text-[2.95rem]">
                 Before &amp; After Studies
               </h2>
               <p className="mt-2 text-sm text-[#5E5A59]">

@@ -77,7 +77,7 @@ export function ContactBookingSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionEyebrow label="Appointments & Directions" />
-          <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.85rem]">
+          <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold text-[#2B2A28] sm:text-4xl lg:text-[2.85rem]">
             Visit us in <em className="italic text-[#A85558]">Ravet</em>
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5E5A59] sm:text-base">
@@ -218,7 +218,7 @@ export function ContactBookingSection() {
           {/* Right: WhatsApp Booking Form */}
           <Reveal delay={0.08} className="lg:col-span-6">
             <div className="rounded-[28px] border border-[#D59F9D]/55 bg-white p-6 sm:p-8 shadow-[0_16px_44px_rgba(43,42,40,0.06)]">
-              <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#2B2A28]">
+              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#2B2A28]">
                 Request an Appointment
               </h3>
               <p className="mt-1.5 text-sm text-[#5E5A59]">

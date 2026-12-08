@@ -47,7 +47,6 @@ export const clinicInfo = {
   phoneHref: "tel:+919145705656",
   email: "drbnamrata24@gmail.com",
   emailHref: "mailto:drbnamrata24@gmail.com",
-  // TODO: Confirm exact daily opening hours and weekly off (if any) with Dr. Namrata
   hours: "10:30 AM – 8:30 PM daily",
   hoursNote: "Appointments recommended to avoid waiting",
   mapsEmbedUrl:
@@ -63,12 +62,10 @@ export const doctorInfo = {
   name: "Dr. Namrata Yashwant Bhosale",
   role: "Founder & Chief Aesthetic Physician",
   nameplateTitle: "Dr. Namrata Y. Bhosale",
-  nameplateSubtitle: "Facial Aesthetics · Trichology · 15+ Yrs Exp.",
+  nameplateSubtitle: "Certified in Clinical Dermatology, Cosmetology & Trichology",
   credentials: [
-    "BAMS (Bachelor of Ayurvedic Medicine & Surgery)",
-    "MSc in Facial Aesthetics & Trichology",
-    "Fellowship in Medical Cosmetology (Germany)",
-    "Ex. Medical Officer, Y.C.M. Hospital",
+    "Certified in Clinical Dermatology, Cosmetology & Trichology",
+    "15+ Years Holistic & Clinical Skin, Hair & Laser Experience",
   ],
   philosophy:
     "Welcome to Doctor Skinn Clinic, your destination for personalized Skin, Hair, Laser & Beauty Rejuvenation — uniting Ayurvedic insight with advanced Dermatology, Cosmetology & Trichology.",
@@ -115,7 +112,7 @@ export const clinicStats: ClinicStat[] = [
   },
   {
     id: "categories",
-    value: 7,
+    value: 8,
     decimals: 0,
     suffix: "",
     label: "Treatment categories",
@@ -146,9 +143,9 @@ export const whyChooseItems: WhyChooseItem[] = [
   {
     id: "qualified-doctor",
     icon: "stethoscope",
-    title: "15+ Years Holistic Experience",
+    title: "Doctor-Led Care",
     description:
-      "Led by Dr. Namrata Yashwant Bhosale — uniting BAMS Ayurveda knowledge with MSc Facial Aesthetics, Trichology & Fellowship in Medical Cosmetology (Germany).",
+      "Led by Dr. Namrata Yashwant Bhosale — Certified in Clinical Dermatology, Cosmetology & Trichology with 15+ years of holistic experience.",
   },
   {
     id: "modern-tech",

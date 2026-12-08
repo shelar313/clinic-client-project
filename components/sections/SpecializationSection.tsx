@@ -46,7 +46,7 @@ export function SpecializationSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-normal text-[#2B2A28]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-[#2B2A28]">
               Specialization
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#5E5A59] sm:text-base">
@@ -82,7 +82,7 @@ export function SpecializationSection() {
                       <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A85558]">
                         {item.eyebrow}
                       </p>
-                      <h3 className="mt-2 font-serif text-2xl font-normal text-[#2B2A28]">
+                      <h3 className="mt-2 font-serif text-2xl font-semibold text-[#2B2A28]">
                         {item.title}
                       </h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-[#5E5A59]">

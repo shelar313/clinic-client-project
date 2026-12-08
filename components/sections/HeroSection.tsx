@@ -33,7 +33,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-serif text-[2.55rem] leading-[1.06] font-normal tracking-tight text-[#2B2A28] sm:text-5xl lg:text-[4rem]"
+              className="mt-4 font-serif text-[2.55rem] leading-[1.06] font-semibold tracking-tight text-[#2B2A28] sm:text-5xl lg:text-[4rem]"
             >
               Personalised
               <span className="block italic text-[#A85558]">

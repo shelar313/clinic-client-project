@@ -9,7 +9,7 @@ import { ContactBookingSection } from "@/components/sections/ContactBookingSecti
 export const metadata: Metadata = buildPageMetadata({
   title: "Skin, Hair & Laser Treatments in Ravet, Pune | Doctor Skinn Clinic",
   description:
-    "Explore 45+ treatments across 7 categories: skin rejuvenation, hair fall & PRP/GFC, laser hair removal, clinical dermatology, bridal care, acne & pigmentation in Ravet.",
+    "Explore 45+ treatments across 8 categories: skin rejuvenation, hair restoration solutions, advanced aesthetics, skin infections, bridal care, acne, pigmentation & tanning in Ravet.",
   path: "/treatments",
 });
 
@@ -20,7 +20,7 @@ export default function TreatmentsPage() {
         eyebrow="Treatments"
         title="Tailored protocols for"
         accentWord="skin & hair."
-        description="Explore all 7 clinical treatment categories and signature medi-facials offered at Doctor Skinn Clinic, Ravet."
+        description="Explore all 8 clinical treatment categories and signature medi-facials & body care offered at Doctor Skinn Clinic, Ravet."
       />
       <TreatmentMarquee />
       <TreatmentsSection />

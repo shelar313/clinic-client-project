@@ -58,6 +58,7 @@ export const clinicImages = {
     bridal: "/images/services/bridal-prewedding.jpg",
     acneScar: "/images/services/acne-scar-care.jpg",
     pigmentation: "/images/services/pigmentation-care.jpg",
+    tanningLightening: "/images/services/tanning-lightening.jpg",
   },
 
   clinicGallery: [

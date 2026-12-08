@@ -10,7 +10,7 @@ export function ProcessSection() {
         <Reveal>
           <div className="max-w-2xl">
             <SectionEyebrow label="Your Visit" />
-            <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.85rem]">
+            <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold text-[#2B2A28] sm:text-4xl lg:text-[2.85rem]">
               How your care unfolds,{" "}
               <em className="italic text-[#A85558]">step by step.</em>
             </h2>
@@ -40,7 +40,7 @@ export function ProcessSection() {
                   </div>
 
                   <div className="flex-1 rounded-[22px] border border-[#D59F9D]/40 bg-white p-5 sm:p-6 shadow-[0_8px_24px_rgba(43,42,40,0.03)]">
-                    <h3 className="font-serif text-2xl font-normal text-[#2B2A28]">
+                    <h3 className="font-serif text-2xl font-semibold text-[#2B2A28]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#5E5A59]">

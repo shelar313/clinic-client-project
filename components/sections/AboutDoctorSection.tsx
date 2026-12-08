@@ -89,7 +89,7 @@ export function AboutDoctorSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-6">
             <SectionEyebrow label="About the Clinic" />
-            <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-normal text-[#2B2A28] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold text-[#2B2A28] sm:text-4xl lg:text-[2.75rem]">
               {doctorInfo.introHeading}
             </h2>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-[#5E5A59]">
@@ -182,7 +182,7 @@ export function AboutDoctorSection() {
 
               <div className="lg:col-span-8">
                 <SectionEyebrow label="Meet the Doctor" />
-                <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-normal text-[#2B2A28]">
+                <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-[#2B2A28]">
                   {doctorInfo.name}
                 </h3>
                 <p className="mt-1 text-sm font-semibold uppercase tracking-[0.14em] text-[#A85558]">
@@ -193,7 +193,7 @@ export function AboutDoctorSection() {
                   {doctorInfo.credentials.map((cred) => (
                     <li
                       key={cred}
-                      className="flex items-start gap-3 rounded-2xl border border-[#D59F9D]/40 bg-white/85 px-4 py-3 text-sm text-[#2B2A28]"
+                      className="flex items-start gap-3 rounded-2xl border border-[#D59F9D]/40 bg-white/85 px-4 py-3 text-sm font-medium text-[#2B2A28]"
                     >
                       <GraduationCap
                         className="mt-0.5 h-4 w-4 shrink-0 text-[#A85558]"
@@ -224,7 +224,7 @@ export function AboutDoctorSection() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <SectionEyebrow label="Inside Doctor Skinn Clinic" />
-              <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-normal text-[#2B2A28]">
+              <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#2B2A28]">
                 Clinic spaces &amp; clinical equipment
               </h3>
             </div>
