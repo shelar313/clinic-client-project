@@ -56,8 +56,8 @@ export const signatureFacials: SignatureFacial[] = [
 export const treatmentCategories: TreatmentCategory[] = [
   {
     id: "acne-scar",
-    title: "Acne & Scar",
-    shortTitle: "Acne & Scar",
+    title: "Acne & Scar Treatments",
+    shortTitle: "Acne & Scar Treatments",
     summary: "Calming active breakouts and smoothing post-acne texture.",
     available: true,
     services: [
@@ -195,7 +195,7 @@ export const treatmentCategories: TreatmentCategory[] = [
 ];
 
 export const marqueeTreatmentNames: string[] = [
-  "Acne & Scar Care",
+  "Acne & Scar Treatments",
   "Body Polishing",
   "Bridal Radiance Ritual",
   "FUE Hair Transplant",
